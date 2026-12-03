@@ -111,8 +111,8 @@ export default function App() {
           <div className="chips">
             <span className="chip">{health.model}</span>
             <span className="chip">{health.dimension}-dim</span>
-            <span className={`chip ${health.vectorStore === "upstash" ? "chip-ok" : "chip-warn"}`}>
-              {health.vectorStore === "upstash" ? "Upstash Vector" : "In-memory store (dev)"}
+            <span className={`chip ${health.vectorStore === "mongodb" ? "chip-ok" : "chip-warn"}`}>
+              {health.vectorStore === "mongodb" ? "MongoDB Atlas Vector" : "In-memory store (dev)"}
             </span>
           </div>
         )}
