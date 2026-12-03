@@ -8,6 +8,21 @@ A React app that embeds text with **Gemini Embedding 2**, stores the text and it
 - Pick any two stored strings to see their cosine similarity
 - See every pairwise score, sorted from highest to lowest (click a row to open it in the compare panel)
 
+**Live demo:** https://cosine-similarity-gemini-embedding.vercel.app/
+
+## Screenshots
+
+![Cosine Similarity Explorer: compare panel and all pairs sorted by score](docs/screenshots/desktop.png)
+
+*Five strings stored in MongoDB Atlas. The compare panel shows the selected pair; "All pairs" lists every pair, highest score first.*
+
+<table>
+  <tr>
+    <td width="70%" valign="top"><img src="docs/screenshots/dark.png" alt="Dark mode"><br><sub>Dark mode (follows system setting)</sub></td>
+    <td width="30%" valign="top"><img src="docs/screenshots/mobile.png" alt="Mobile layout"><br><sub>Mobile: pairs become stacked cards</sub></td>
+  </tr>
+</table>
+
 ## Architecture
 
 ```
