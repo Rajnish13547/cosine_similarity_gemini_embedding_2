@@ -25,11 +25,7 @@ A React app that embeds text with **Gemini Embedding 2**, stores the text and it
 
 ## Architecture
 
-```
-React (Vite)  ──fetch /api/*──▶  Serverless API (Node)  ──▶  Gemini API (embeddings)
-   browser                       api/texts.js                └▶ MongoDB Atlas (text + vectors)
-   (no secrets)                  api/similarity.js
-```
+![Architecture diagram: React frontend, Vercel serverless API, Gemini API and MongoDB Atlas](docs/architecture.svg)
 
 | Path | Purpose |
 | --- | --- |

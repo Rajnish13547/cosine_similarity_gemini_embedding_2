@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Architecture: React frontend, Vercel serverless API, Gemini and MongoDB Atlas</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475069"/>
+    </marker>
+    <style>
+      .h { font-size: 12px; font-weight: 700; letter-spacing: .08em; fill: #646b80; }
+      .t { font-size: 16px; font-weight: 700; fill: #171a26; }
+      .s { font-size: 12px; fill: #646b80; }
+      .b { font-size: 13px; fill: #171a26; }
+      .m { font-size: 12px; font-family: 'SF Mono', Menlo, Consolas, monospace; fill: #171a26; }
+      .l { font-size: 11px; fill: #475069; }
+      .line { stroke: #475069; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="960" height="560" fill="#ffffff"/>
+
+  <!-- Column headings -->
+  <text x="130" y="28" text-anchor="middle" class="h">BROWSER</text>
+  <text x="480" y="28" text-anchor="middle" class="h">VERCEL</text>
+  <text x="830" y="28" text-anchor="middle" class="h">EXTERNAL SERVICES</text>
+
+  <!-- Browser: React frontend -->
+  <rect x="20" y="44" width="220" height="396" rx="12" fill="#eef0ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="40" y="74" class="t">React frontend</text>
+  <text x="40" y="93" class="s">Vite · runs in the browser</text>
+  <g class="b">
+    <rect x="40" y="112" width="180" height="34" rx="8" fill="#fff" stroke="#c7cbf5"/>
+    <text x="54" y="134">Add strings</text>
+    <rect x="40" y="156" width="180" height="34" rx="8" fill="#fff" stroke="#c7cbf5"/>
+    <text x="54" y="178">Stored strings list</text>
+    <rect x="40" y="200" width="180" height="34" rx="8" fill="#fff" stroke="#c7cbf5"/>
+    <text x="54" y="222">Compare A vs B</text>
+    <rect x="40" y="244" width="180" height="34" rx="8" fill="#fff" stroke="#c7cbf5"/>
+    <text x="54" y="266">All pairs (sorted)</text>
+  </g>
+  <rect x="40" y="376" width="180" height="46" rx="8" fill="#ecfdf5" stroke="#059669"/>
+  <text x="130" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">No API key or</text>
+  <text x="130" y="412" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">DB credentials</text>
+
+  <!-- Vercel -->
+  <rect x="320" y="44" width="320" height="396" rx="12" fill="#f6f7fb" stroke="#171a26" stroke-width="1.5"/>
+  <rect x="340" y="60" width="280" height="44" rx="8" fill="#fff" stroke="#d5d8e3"/>
+  <text x="356" y="80" class="b" font-weight="700">Static frontend (CDN)</text>
+  <text x="356" y="96" class="s">built React app from dist/</text>
+
+  <rect x="340" y="118" width="280" height="200" rx="8" fill="#fff" stroke="#d5d8e3"/>
+  <text x="356" y="140" class="b" font-weight="700">Serverless API (Node.js)</text>
+  <text x="356" y="166" class="m">POST   /api/texts</text>
+  <text x="356" y="186" class="m">GET    /api/texts</text>
+  <text x="356" y="206" class="m">DELETE /api/texts</text>
+  <text x="356" y="226" class="m">GET    /api/similarity</text>
+  <line x1="356" y1="242" x2="604" y2="242" stroke="#e3e6ef"/>
+  <text x="356" y="262" class="s">lib/gemini.js — embeddings</text>
+  <text x="356" y="280" class="s">lib/vectorStore.js — MongoDB access</text>
+  <text x="356" y="298" class="s">lib/similarity.js — cosine + ranking</text>
+
+  <rect x="340" y="332" width="280" height="90" rx="8" fill="#fffbeb" stroke="#d97706"/>
+  <text x="356" y="354" class="b" font-weight="700">Server-only environment</text>
+  <text x="356" y="378" class="m">GEMINI_API_KEY</text>
+  <text x="356" y="398" class="m">MONGODB_URI</text>
+  <text x="356" y="414" class="s" font-size="11">never sent to the browser</text>
+
+  <!-- Gemini -->
+  <rect x="720" y="44" width="220" height="150" rx="12" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="740" y="74" class="t">Google Gemini API</text>
+  <text x="740" y="100" class="m">gemini-embedding-2</text>
+  <text x="740" y="122" class="s">batchEmbedContents</text>
+  <text x="740" y="142" class="s">768-dim vector per string</text>
+  <text x="740" y="162" class="s">prefix: "task: sentence</text>
+  <text x="740" y="178" class="s">similarity | query: …"</text>
+
+  <!-- MongoDB Atlas -->
+  <rect x="720" y="230" width="220" height="210" rx="12" fill="#e9f7ef" stroke="#00684a" stroke-width="1.5"/>
+  <text x="740" y="260" class="t">MongoDB Atlas</text>
+  <text x="740" y="279" class="s">Cluster0 · Vector Search</text>
+  <text x="740" y="304" class="m">cosine_similarity</text>
+  <text x="740" y="320" class="m">  .embeddings</text>
+  <rect x="740" y="332" width="180" height="56" rx="6" fill="#fff" stroke="#b7dfc8"/>
+  <text x="750" y="350" class="m" font-size="11">{ text, namespace,</text>
+  <text x="750" y="366" class="m" font-size="11">  embedding[768],</text>
+  <text x="750" y="382" class="m" font-size="11">  createdAt }</text>
+  <text x="740" y="410" class="s">vector_index</text>
+  <text x="740" y="426" class="s">cosine · 768 dimensions</text>
+
+  <!-- Arrows: browser <-> Vercel -->
+  <path d="M240 82 H 338" class="line" marker-end="url(#arrow)"/>
+  <text x="280" y="74" text-anchor="middle" class="l">page load</text>
+
+  <path d="M240 200 H 338" class="line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="280" y="184" text-anchor="middle" class="l">fetch /api/*</text>
+  <text x="280" y="218" text-anchor="middle" class="l">JSON +</text>
+  <text x="280" y="232" text-anchor="middle" class="l">x-session-id</text>
+
+  <!-- Arrows: API -> Gemini, API <-> MongoDB -->
+  <path d="M620 160 H 668 V 118 H 718" class="line" marker-end="url(#arrow)"/>
+  <text x="680" y="108" text-anchor="middle" class="l">embed</text>
+
+  <path d="M620 270 H 668 V 320 H 718" class="line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="694" y="300" text-anchor="middle" class="l">store /</text>
+  <text x="694" y="313" text-anchor="middle" class="l">read</text>
+
+  <!-- Request flow -->
+  <rect x="20" y="462" width="920" height="84" rx="12" fill="#fafbfd" stroke="#e3e6ef"/>
+  <text x="40" y="486" class="h">REQUEST FLOW</text>
+  <g font-size="12.5" fill="#171a26">
+    <circle cx="48" cy="514" r="10" fill="#4f46e5"/><text x="48" y="518" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">1</text>
+    <text x="64" y="518">User submits strings</text>
+    <circle cx="238" cy="514" r="10" fill="#1a73e8"/><text x="238" y="518" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">2</text>
+    <text x="254" y="518">API embeds them with Gemini</text>
+    <circle cx="474" cy="514" r="10" fill="#00684a"/><text x="474" y="518" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">3</text>
+    <text x="490" y="518">Text + vector stored in Atlas</text>
+    <circle cx="710" cy="514" r="10" fill="#171a26"/><text x="710" y="518" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">4</text>
+    <text x="726" y="518">Vectors read back, cosine</text>
+    <text x="726" y="534">computed, pairs sorted</text>
+  </g>
+</svg>
